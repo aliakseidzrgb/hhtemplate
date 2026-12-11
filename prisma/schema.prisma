@@ -12,6 +12,7 @@ model User {
   name     String
   accounts Account[]
 
+
   @@map("users")
 }
 
@@ -19,9 +20,11 @@ model Account {
   id       Int           @id @default(autoincrement())
   userId   Int           @map("user_id")
   currency String        @db.Char(3)
+  amount   Decimal(precision: 15, scale: 6) @default(0)
   user     User          @relation(fields: [userId], references: [id])
   outgoing Transaction[] @relation("from")
   incoming Transaction[] @relation("to")
+  monthlyStats MonthlyStat[]
 
   @@map("accounts")
 }
@@ -40,6 +43,18 @@ model Transaction {
   children      Transaction[]     @relation("parent")
 
   @@map("transactions")
+}
+
+model MonthlyStat {
+  year          Int               @map("year")
+  month         Int               @map("month")
+  userId        Int           @map("user_id")
+  currency      String        @db.Char(3)
+  amount        Float         @db.Decimal(15, 6) @default(0)
+  user          User          @relation(fields: [userId], references: [id])
+
+  @@id([year, month, userId])
+  @@map("monthly_stats")
 }
 
 enum TransactionStatus {

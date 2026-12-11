@@ -14,6 +14,9 @@
     "types": ["node"],
     "sourceMap": true,
     "outDir": "./dist",
+    "baseUrl": "./",
+    "strictPropertyInitialization" : false,
+    "ignoreDeprecations": "6.0",
     "rootDir": ".",
     "incremental": true,
     "skipLibCheck": true,
@@ -21,6 +24,11 @@
     "forceConsistentCasingInFileNames": true,
     "noImplicitAny": false,
     "strictBindCallApply": false,
-    "noFallthroughCasesInSwitch": false
+    "noFallthroughCasesInSwitch": false,
+    "paths": {
+      "@prisma-service/*": ["src/prisma/*"],
+      "@prisma/client/*": ["src/generated/prisma/*"],
+      "@resources/*": ["src/resources/*"]
+    }
   }
 }
