@@ -4,7 +4,6 @@ import { TransactionStatus } from "src/generated/prisma/enums.js";
 
 @ObjectType()
 export class Transaction {
-
   @Field(type => Int)
   id: number;
   
@@ -17,14 +16,14 @@ export class Transaction {
   @Field(type => Float)
   amount: number
 
-  @Field(type => Int)
-  status: number
+  @Field(type => TransactionStatus)
+  status: TransactionStatus
   
   @Field(type => Int)
   parentId: number
 
   @Field()
-  createdAt: TransactionStatus
+  createdAt: Date
 }
 
 registerEnumType(TransactionStatus, {

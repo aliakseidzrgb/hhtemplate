@@ -1,5 +1,4 @@
 import { Field, Int, ObjectType } from "@nestjs/graphql";
-import Decimal from '../../../types/decimal.js'
 
 @ObjectType()
 export class MonthlyStat {
