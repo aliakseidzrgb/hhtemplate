@@ -9,9 +9,8 @@ datasource db {
 
 model User {
   id       Int       @id @default(autoincrement())
-  name     String
+  name     String    @unique
   accounts Account[]
-
 
   @@map("users")
 }
@@ -20,11 +19,10 @@ model Account {
   id       Int           @id @default(autoincrement())
   userId   Int           @map("user_id")
   currency String        @db.Char(3)
-  amount   Decimal(precision: 15, scale: 6) @default(0)
+  amount   Decimal       @default(0.00) @db.Decimal(15, 6)
   user     User          @relation(fields: [userId], references: [id])
   outgoing Transaction[] @relation("from")
   incoming Transaction[] @relation("to")
-  monthlyStats MonthlyStat[]
 
   @@map("accounts")
 }
@@ -41,20 +39,9 @@ model Transaction {
   accountTo     Account?          @relation("to", fields: [accountToId], references: [id])
   parent        Transaction?      @relation("parent", fields: [parentId], references: [id])
   children      Transaction[]     @relation("parent")
+  isSelfTransfer Boolean          @map("is_self_transfer") @default(false)
 
   @@map("transactions")
-}
-
-model MonthlyStat {
-  year          Int               @map("year")
-  month         Int               @map("month")
-  userId        Int           @map("user_id")
-  currency      String        @db.Char(3)
-  amount        Float         @db.Decimal(15, 6) @default(0)
-  user          User          @relation(fields: [userId], references: [id])
-
-  @@id([year, month, userId])
-  @@map("monthly_stats")
 }
 
 enum TransactionStatus {

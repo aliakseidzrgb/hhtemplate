@@ -1,4 +1,5 @@
 import { Field, Int, ObjectType } from "@nestjs/graphql";
+import Decimal from '../../../types/decimal.js'
 
 @ObjectType()
 export class Account {
@@ -10,4 +11,7 @@ export class Account {
 
   @Field()
   currency: string;
+
+  @Field(type => Decimal)
+  amount: number;
 }
