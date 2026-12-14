@@ -5,5 +5,4 @@ import { UserService } from './user.service.js';
 @Module({
   providers: [UserResolver, UserService],
 })
-export class UserModule {
-}
+export class UserModule {}

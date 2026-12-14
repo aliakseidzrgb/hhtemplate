@@ -5,7 +5,7 @@
 
 */
 -- AlterTable
-ALTER TABLE "accounts" ADD COLUMN     "amount" DECIMAL(15,6) NOT NULL DEFAULT 0.00;
+ALTER TABLE "accounts" ADD COLUMN "balance" DECIMAL(15,6) NOT NULL DEFAULT 0.00;
 
 -- AlterTable
 ALTER TABLE "transactions" ADD COLUMN     "is_self_transfer" BOOLEAN NOT NULL DEFAULT false;
@@ -24,3 +24,4 @@ UPDATE transactions t
 SET is_self_transfer = TRUE
 FROM ids
 WHERE t.id = ids.id;
+

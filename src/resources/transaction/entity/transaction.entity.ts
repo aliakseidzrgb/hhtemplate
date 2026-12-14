@@ -19,7 +19,7 @@ export class Transaction {
   @Field(type => TransactionStatus)
   status: TransactionStatus
   
-  @Field(type => Int)
+  @Field(type => Int, {nullable: true})
   parentId: number
 
   @Field()

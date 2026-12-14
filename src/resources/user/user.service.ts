@@ -13,12 +13,7 @@ export class UserService {
       include: {
         accounts: {
           include: {
-            outgoing: {
-              select: {
-                amount: true,
-                created_at: true,
-              }
-            },
+            outgoing: true
           }
         }
       }
@@ -27,13 +22,13 @@ export class UserService {
 
   
 
-  getMonthlyStats(id: User['id']): Promise<MonthStatType> {
+  getMonthlyStats(id: User['id']) {
     return this.prismaService.$queryRaw`
       WITH user_transactions AS (
         SELECT
             u.id AS user_id,
             a.currency,
-            a.amount AS account_amount,
+            a.balance AS account_amount,
             t1.id AS transaction_id,
             t1.amount AS t_expenses,
             0 AS t_income,
@@ -51,7 +46,7 @@ export class UserService {
         SELECT
             u.id AS user_id,
             a.currency,
-            a.amount AS account_amount,
+            a.balance AS account_amount,
             t2.id AS transaction_id,
             0 AS t_expenses,
             t2.amount AS t_income,
@@ -69,9 +64,9 @@ export class UserService {
           currency,
           year,
           month,
-          SUM(t_expenses) AS expenses,
-          SUM(t_income) AS income,
-          count(*)
+          round(SUM(t_expenses)::decimal, 4) AS expenses,
+          round(SUM(t_income)::decimal, 4) AS income,
+          count(*)::int
       FROM user_transactions
       GROUP BY user_id, currency, year, month;
     `;

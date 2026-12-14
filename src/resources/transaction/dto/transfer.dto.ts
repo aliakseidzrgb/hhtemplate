@@ -8,7 +8,7 @@ export class TransferInput {
 
   @Field()
   @IsInt()
-  @Min(0)
+  @Min(1)
   @Max(2**53 - 1)
   accountFromId: number;
 

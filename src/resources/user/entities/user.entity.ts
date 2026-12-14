@@ -1,6 +1,6 @@
 import { Field, Int, ObjectType } from "@nestjs/graphql";
 import { Account } from "@resources/account/entities/account.entity.js";
-import { MonthlyStat } from "./montlyStat.entity.js";
+import { MonthlyStatEntity } from "./montlyStat.entity.js";
 
 @ObjectType()
 export class User {
@@ -13,6 +13,6 @@ export class User {
   @Field(type => [Account])
   accounts: Account[];
 
-  @Field(type => [MonthlyStat])
-  monthlyStats: MonthlyStat[];
+  @Field(type => [MonthlyStatEntity])
+  monthlyStats: MonthlyStatEntity[];
 }

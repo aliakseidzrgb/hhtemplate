@@ -1,7 +1,7 @@
 export interface MonthStatType {
-    currency: string;
     year: number;
     month: number;
+    currency: string;
     expenses: number;
     income: number;
     count: number;

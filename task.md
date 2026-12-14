@@ -13,7 +13,6 @@ name
 accounts {
 currency
 balance
-available
 transactions { amount createdAt }
 }
 monthlyStats {
