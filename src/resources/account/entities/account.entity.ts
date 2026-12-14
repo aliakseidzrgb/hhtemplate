@@ -1,5 +1,4 @@
 import { Field, Int, ObjectType } from "@nestjs/graphql";
-import Decimal from '../../../types/decimal.js'
 import { Transaction } from "@resources/transaction/entity/transaction.entity.js";
 
 @ObjectType()
@@ -13,8 +12,8 @@ export class Account {
   @Field()
   currency: string;
 
-  @Field({ nullable: true, defaultValue: 0 })
-  amount: string;
+  @Field({ nullable: true, defaultValue: '0' })
+  balance: string;
 
   @Field(type => [Transaction])
   outgoing: Transaction[];
