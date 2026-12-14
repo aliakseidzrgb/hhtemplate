@@ -2,10 +2,10 @@ import { ApolloServerPluginLandingPageLocalDefault } from '@apollo/server/plugin
 import { ApolloDriver, ApolloDriverConfig } from '@nestjs/apollo';
 import { Module } from '@nestjs/common';
 import { GraphQLModule } from '@nestjs/graphql';
-import { AppResolver } from './app.resolver.js';
 import { PrismaModule } from './prisma/prisma.module.js';
 import { UserModule } from './resources/user/user.module.js';
 import { TransactionModule } from '@resources/transaction/transaction.module.js';
+import { AppController } from './app.controller.js';
 
 @Module({
   imports: [
@@ -20,6 +20,6 @@ import { TransactionModule } from '@resources/transaction/transaction.module.js'
     UserModule,
     TransactionModule,
   ],
-  providers: [AppResolver],
+  controllers: [AppController]
 })
 export class AppModule {}

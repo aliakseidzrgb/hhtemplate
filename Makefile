@@ -6,19 +6,16 @@
 eq = $(if $(or $(1),$(2)),$(and $(findstring $(1),$(2)),\
                                 $(findstring $(2),$(1))),1)
 
-
-
-
 ###########
 # Aliases #
 ###########
 
-down: docker.down
-
 
 up: docker.up
-
-
+down: docker.down
+logs: docker.logs
+ps: docker.ps
+restart: docker.restart
 
 
 ###################
@@ -31,7 +28,7 @@ up: docker.up
 #	make docker.down
 
 docker.down:
-	-docker compose down --rmi=local -v
+	-docker compose down --remove-orphans
 
 
 # Run Docker Compose environment.
@@ -40,21 +37,20 @@ docker.down:
 #	make docker.up [( [background=no]
 #	                | background=yes [log=(no|yes)] )]
 
-docker.up: docker.down
-	docker compose up --build \
-		$(if $(call eq,$(background),yes),-d,--abort-on-container-exit)
-ifeq ($(background),yes)
-ifeq ($(log),yes)
+docker.up: docker compose up --build --scale app=2
+
+
+docker.logs:
 	docker compose logs -f
-endif
-endif
 
+docker.ps:
+	docker compose ps
 
-
+docker.restart:
+	docker compose restart
 
 ##################
 # .PHONY section #
 ##################
 
-.PHONY: down up \
-        docker.down docker.up
+.PHONY: up down logs ps
