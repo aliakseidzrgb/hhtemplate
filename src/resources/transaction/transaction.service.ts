@@ -77,8 +77,16 @@ export class TransactionService {
 
       return await prisma.transaction.create({
         data: {
-          account_from: accountFromId,
-          account_to: accountToId,
+          accountFrom: {
+            connect: {
+              id: accountFromId
+            }
+          },
+          accountTo: {
+            connect: {
+              id: accountToId
+            }
+          },
           amount,
           status: TransactionStatus.COMPLETED,
           isSelfTransfer: accountFromId === accountToId,
@@ -88,9 +96,9 @@ export class TransactionService {
   }
 
   async withdraw(input: WithdrawInput) {
-    const { amount, accountFromId: account_from } = input;
+    const { amount, accountFromId } = input;
 
-    const accountFrom = await this.getAccountById(account_from);
+    const accountFrom = await this.getAccountById(accountFromId);
 
     if (!accountFrom) {
       throw new NotFoundException("Account not found");
@@ -100,9 +108,13 @@ export class TransactionService {
       throw new BadRequestException("Currency mismatch");
     }
 
+    if (accountFrom.balance.lt(Prisma.Decimal(amount))) {
+      throw new BadRequestException('Isufficient Balance')
+    }
+
     return this.prismaService.$transaction(async (tx) => {
       await tx.account.update({
-        where: { id: account_from },
+        where: { id: accountFromId },
         data: {
           balance: { decrement: amount },
         },
@@ -110,8 +122,11 @@ export class TransactionService {
 
       return await tx.transaction.create({
         data: {
-          account_from,
-          account_to: null,
+          accountFrom: {
+            connect: {
+              id: accountFromId
+            }
+          },
           amount,
           status: TransactionStatus.COMPLETED,
         },
