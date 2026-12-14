@@ -147,8 +147,8 @@ export class TransactionService {
       throw new BadRequestException("Accounts must have the same currency");
     }
 
-    if (Prisma.Decimal(accountFrom.balance).gte(Prisma.Decimal(amount))) {
-      throw new BadRequestException("Insufficient funds");
+    if (Prisma.Decimal(accountFrom.balance).lt(Prisma.Decimal(amount))) {
+      throw new BadRequestException("Insufficient funds"); // junk check this should be done on db level but as i can see we have negative amounts there
     }
   }
 }
